@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Code Lab ⚡</title>
+
+<style>
+body{
+  margin:0;
+  font-family:monospace;
+  background:#000022;
+  color:#0ff;
+}
+
+/* Neon background */
+.neon-grid{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center,#002244,#000011);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Layout */
+.lab-container{
+  max-width:500px;
+  margin:auto;
+  padding-bottom:160px; /* extra space for expanded lessons */
+  position:relative;
+  z-index:2;
+}
+#lessonScreen{
+  max-height:calc(95vh - 80px);
+  overflow-y:auto;
+}
+
+.screen{display:none;padding:20px;}
+.screen.active{display:block;}
+
+.tv-screen{
+  background:#000033;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 16px #0ff inset;
+  margin-bottom:12px;
+}
+
+.output-screen{
+  background:#111144;
+  padding:12px;
+  border-radius:10px;
+  min-height:60px;
+  color:#0f0;
+}
+
+/* Inputs */
+input[type=text], button{
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+}
+input{
+  background:#000022;
+  color:#0ff;
+  box-shadow:0 0 8px #0ff inset;
+}
+button{
+  background:#0ff;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 12px #0ff;
+}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  display:flex;
+  justify-content:space-around;
+  background:#111133;
+  padding:10px 0;
+  border-top:2px solid #0ff;
+}
+.bottom-nav button{
+  width:auto;
+  padding:8px 12px;
+  background:#000033;
+  color:#0ff;
+}
+.bottom-nav button.active{
+  background:#0ff;
+  color:#000;
+}
+
+/* Lesson collapsible */
+.collapsible{
+  background:#111144;
+  color:#0ff;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:6px;
+  cursor:pointer;
+}
+.content{
+  background:#111133;
+  border-radius:8px;
+  padding:0 14px;
+  max-height:0;
+  overflow:hidden;
+  transition:0.3s;
+  white-space:pre-wrap;
+}
+
+.status{
+  margin-top:10px;
+  color:#ff0;
+  text-shadow:0 0 8px #ff0;
+}
+</style>
+</head>
+
+<body>
+<div class="neon-grid"></div>
+
+<div class="lab-container">
+
+<!-- HOME -->
+<div id="homeScreen" class="screen active">
+  <div class="tv-screen">
+    <h1 style="text-align: center;">INNOVATORS CLUB LSS</h1>
+    📺 Welcome to Neon Code Lab
+  </div>
+  <p>Learn Python from Beginner to Expert — neon style ⚡</p>
+  <p id="levelDesc">Level: Beginner</p>
+</div>
+
+<!-- LESSON -->
+<div id="lessonScreen" class="screen">
+  <div class="tv-screen">
+
+    <button class="collapsible">1️⃣ Beginner — Basics of Python</button>
+    <div class="content">
+      <p>
+        🔰 <b>Beginner level</b><br>
+        Here you learn the absolute basics:
+        Brief summary about this section, This section was created by the Innovators Club of Luzira Secondary School President. Learn Python's very basics as you go ahead to make apps, AI and Server development.
+        <ul>
+          <li>Printing text</li>
+          <li>Storing information in variables</li>
+        </ul>
+      </p>
+
+<pre>
+print("Hello World") 
+# Displays text on the screen
+
+name = "Akampumuza"        
+# A string variable
+age = 16                  
+# An integer variable
+
+print(name)
+print(age)
+</pre>
+
+      <p>
+        💡 <b>Tip:</b> Variables help your program remember information.
+      </p>
+    </div>
+
+    <button class="collapsible">2️⃣ Intermediate — Lists & Indexing</button>
+    <div class="content">
+      <p>
+        ⚙️ <b>Intermediate level</b><br>
+        Lists allow you to store multiple values in one variable.
+      </p>
+
+<pre>
+fruits = ["apple", "banana"
+, "orange"]
+
+print(fruits[0])  # First item
+print(fruits[1])  # Second item
+</pre>
+
+      <p>
+        📌 <b>Important:</b> Indexing starts at <b>0</b>, not 1.
+      </p>
+    </div>
+
+    <button class="collapsible">3️⃣ Advanced — Functions</button>
+    <div class="content">
+      <p>
+        🧠 <b>Advanced level</b><br>
+        Functions help you reuse code and keep programs organized.
+      </p>
+
+<pre>
+def greet(name):
+    return "Hello " + name
+
+print(greet("Akampumuza"))
+</pre>
+
+      <p>
+        ✅ The function:
+        <ul>
+          <li>Takes input (<code>name</code>)</li>
+          <li>Returns a result</li>
+        </ul>
+      </p>
+    </div>
+
+    <button class="collapsible">4️⃣ Expert — Classes & Objects</button>
+    <div class="content">
+      <p>
+        🚀 <b>Expert level</b><br>
+        Classes are blueprints for creating objects with data and behavior.
+      </p>
+
+<pre>
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return f"Hello {self.name}"
+
+p = Person("Akampumuza", 16)
+print(p.greet())
+</pre>
+
+      <p>
+        🏗️ <b>Concepts used:</b>
+        <ul>
+          <li>Attributes → <code>name</code>, <code>age</code></li>
+          <li>Methods → <code>greet()</code></li>
+          <li>Objects → <code>p</code></li>
+        </ul>
+      </p>
+    </div>
+
+  </div>
+</div>
+<!-- TEST -->
+<div id="testScreen" class="screen">
+  <div class="tv-screen" id="questionText">🎯 Mission loading...</div>
+  <input type="text" id="answerInput" placeholder="Type Python code here">
+  <button id="checkBtn">RUN ▶️</button>
+  <div class="output-screen" id="outputScreen">Output...</div>
+  <div class="status" id="xpStatus">XP: 0 | Level: 1</div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progressScreen" class="screen">
+  <div class="tv-screen" id="progressTV"></div>
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="bottom-nav">
+  <button id="homeBtn" class="active">Home</button>
+  <button id="lessonBtn">Lesson</button>
+  <button id="testBtn">Test</button>
+  <button id="progressBtn">Progress</button>
+</div>
+
+<script>
+// DATA
+let xp = Number(localStorage.getItem("xp")) || 0;
+let badges = JSON.parse(localStorage.getItem("badges")) || [];
+let level = Math.floor(xp/50)+1;
+let mission = Number(localStorage.getItem("mission")) || 0;
+
+// MISSIONS
+const missions = [
+  // 1️⃣ Speak to the computer
+  { 
+    text: "Make the computer say hello", 
+    check: c => c.includes("print") 
+  },
+
+  // 2️⃣ Remember a name
+  { 
+    text: "Create a box for your name", 
+    check: c => c.includes("=") && c.includes("name") 
+  },
+
+  // 3️⃣ Tell a story
+  { 
+    text: "Tell the computer your favorite pet", 
+    check: c => c.includes("print") && c.includes("pet") 
+  },
+
+  // 4️⃣ Teach a magic trick
+  { 
+    text: "Make the computer do a trick", 
+    check: c => c.includes("def") 
+  },
+
+  // 5️⃣ Do it again and again
+  { 
+    text: "Make the computer jump 3 times", 
+    check: c => c.includes("for") || c.includes("range") 
+  },
+
+  // 6️⃣ Combine names and tricks
+  { 
+    text: "Make a function that says hello to someone", 
+    check: c => c.includes("def") && c.includes("name") 
+  },
+
+  // 7️⃣ Fun math
+  { 
+    text: "Add two numbers together", 
+    check: c => c.includes("+") 
+  },
+
+  // 8️⃣ List of things
+  { 
+    text: "Make a list of 3 favorite fruits", 
+    check: c => c.includes("[") && c.includes("]") 
+  },
+
+  // 9️⃣ Pick one from the list
+  { 
+    text: "Show the first fruit from your list", 
+    check: c => c.includes("[0]") 
+  },
+
+  // 🔟 Surprise badge
+  { 
+    text: "Do something creative! (Print anything fun)", 
+    check: c => c.includes("print") 
+  }
+];
+
+// SAVE
+function save(){
+  localStorage.setItem("xp", xp);
+  localStorage.setItem("badges", JSON.stringify(badges));
+  localStorage.setItem("mission", mission);
+}
+
+// UPDATE
+function update(){
+  level=Math.floor(xp/50)+1;
+  document.getElementById("xpStatus").textContent=`XP: ${xp} | Level: ${level}`;
+  document.getElementById("levelDesc").textContent=`Level: ${level}`;
+  document.getElementById("questionText").textContent=
+    "🎯 Mission: "+missions[mission].text;
+}
+update();
+
+// FAKE PYTHON
+function runFake(code){
+  if(code.includes("print")){
+    let m=code.match(/print\((.*)\)/);
+    return m?m[1].replace(/['"]/g,""):"Printed ✅";
+  }
+  if(code.includes("def")) return "Function created ✅";
+  if(code.includes("=")) return "Variable stored ✅";
+  return "No output ⚠️";
+}
+
+// RUN
+document.getElementById("checkBtn").onclick=()=>{
+  let code=answerInput.value;
+  outputScreen.textContent=runFake(code);
+
+  if(missions[mission].check(code)){
+    xp+=20;
+    if(!badges.includes("Mission Master 🎯"))
+      badges.push("Mission Master 🎯");
+    mission=Math.min(mission+1,missions.length-1);
+  }else xp+=5;
+
+  save();
+  update();
+};
+
+// PROGRESS
+progressBtn.onclick=()=>{
+  // show progress screen
+  show("progress");
+
+  // update progress content
+  progressTV.innerHTML =
+   `📊 PROGRESS REPORT<br><br>
+    🔥 Level: ${level}<br>
+    ⭐ XP: ${xp}<br>
+    🎯 Missions completed: ${mission}/${missions.length}<br><br>
+    🏆 Badges:<br>${badges.join("<br>") || "None"}`;
+};
+
+// NAV
+const screens={
+ home:homeScreen,
+ lesson:lessonScreen,
+ test:testScreen,
+ progress:progressScreen
+};
+function show(name){
+ Object.values(screens).forEach(s=>s.classList.remove("active"));
+ screens[name].classList.add("active");
+ document.querySelectorAll(".bottom-nav button")
+  .forEach(b=>b.classList.remove("active"));
+ document.getElementById(name+"Btn").classList.add("active");
+}
+homeBtn.onclick=()=>show("home");
+lessonBtn.onclick=()=>show("lesson");
+testBtn.onclick=()=>show("test");
+
+
+// COLLAPSIBLE
+document.querySelectorAll(".collapsible").forEach(btn=>{
+ btn.onclick=()=>{
+  let c=btn.nextElementSibling;
+  c.style.maxHeight?c.style.maxHeight=null:
+  c.style.maxHeight=c.scrollHeight+"px";
+ };
+});
+</script>
+</body>
+</html>
